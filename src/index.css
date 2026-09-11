@@ -6,6 +6,8 @@
 
 :root {
   color-scheme: dark;
+  /* Cursor underglow tint — the one value CursorGlow.jsx re-tints per theme. */
+  --cursor-glow: rgba(45, 212, 191, 0.22);
 }
 
 html {
