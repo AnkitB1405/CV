@@ -12,64 +12,28 @@ const socialLinks = [
 ];
 
 const Hero = () => {
-  const heroRef = useRef(null);
-  const lightRef = useRef(null);
   const imageRef = useRef(null);
 
+  // The cursor light used to live here; it is now page-wide in CursorGlow.jsx.
+  // What is left is the portrait's scroll parallax.
   useEffect(() => {
-    const hero = heroRef.current;
-    const light = lightRef.current;
     const image = imageRef.current;
 
-    const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const noHover = window.matchMedia('(hover: none)').matches;
-
-    if (noMotion || noHover || !hero) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !image) {
       return undefined;
     }
 
-    const onMove = (event) => {
-      const rect = hero.getBoundingClientRect();
-      if (light) {
-        light.style.left = `${event.clientX - rect.left}px`;
-        light.style.top = `${event.clientY - rect.top}px`;
-        light.style.opacity = '1';
-      }
-    };
-
-    const onLeave = () => {
-      if (light) {
-        light.style.opacity = '0';
-      }
-    };
-
     const onScroll = () => {
-      if (image) {
-        image.style.transform = `translateY(${Math.min(window.scrollY * 0.06, 60)}px)`;
-      }
+      image.style.transform = `translateY(${Math.min(window.scrollY * 0.06, 60)}px)`;
     };
 
-    hero.addEventListener('mousemove', onMove);
-    hero.addEventListener('mouseleave', onLeave);
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    return () => {
-      hero.removeEventListener('mousemove', onMove);
-      hero.removeEventListener('mouseleave', onLeave);
-      window.removeEventListener('scroll', onScroll);
-    };
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
-    <section id="home" ref={heroRef} className="relative overflow-hidden">
-      {/* Cursor-following ember light — hero only, hidden until first move. */}
-      <div
-        ref={lightRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0 blur-3xl transition-opacity duration-500"
-        style={{ background: 'radial-gradient(circle, rgba(96,165,250,0.22), transparent 70%)' }}
-      />
-
+    <section id="home" className="relative overflow-hidden">
       <div className="mx-auto grid w-[min(1180px,92%)] items-center gap-12 pb-[clamp(4rem,10vw,7rem)] pt-24 lg:grid-cols-[1.15fr_0.85fr] lg:pt-28">
         <Reveal>
           <div>

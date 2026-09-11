@@ -10,7 +10,10 @@ const socialLinks = [
 
 const Navbar = () => {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-xl">
+    <header
+      data-site-nav
+      className="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-xl"
+    >
       <nav className="mx-auto flex w-[min(1180px,92%)] items-center justify-between gap-4 py-4">
         <a
           href="/"

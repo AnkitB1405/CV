@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import Lenis from 'lenis';
+import CursorGlow from './components/CursorGlow';
 import Navbar from './components/Navbar';
 import IndexRail from './components/IndexRail';
 import HomePage from './components/HomePage';
@@ -89,6 +90,7 @@ const App = () => {
 
   return (
     <div className="min-h-screen font-body text-ink">
+      <CursorGlow />
       <div className="grain" aria-hidden="true" />
       <ScrollProgress />
       <Navbar route={route} />
