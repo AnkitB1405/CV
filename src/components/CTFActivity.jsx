@@ -3,6 +3,7 @@ import { ArcElement, Chart, Legend, PieController, Title, Tooltip } from 'chart.
 import SectionTitle from './SectionTitle';
 import Reveal from './Reveal';
 
+// One distinct tint per slice.
 const chartColors = ['#2DD4BF', '#14B8A6', '#5EEAD4', '#0D9488', '#17BFB0', '#0F766E'];
 const FULL_ROTATION = Math.PI * 2;
 const FRONT_ANGLE = Math.PI / 2;

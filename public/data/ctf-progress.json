@@ -1,7 +1,7 @@
 {
-  "Cryptography": 6,
-  "Web Exploitation": 11,
-  "Forensics": 17,
-  "Reverse Engineering": 7,
+  "Cryptography": 11,
+  "Web Exploitation": 26,
+  "Forensics": 32,
+  "Reverse Engineering": 12,
   "Binary Exploitation": 3
 }
