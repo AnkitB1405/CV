@@ -3,7 +3,9 @@ import { ArcElement, Chart, Legend, PieController, Title, Tooltip } from 'chart.
 import SectionTitle from './SectionTitle';
 import Reveal from './Reveal';
 
-const chartColors = ['#60A5FA', '#3B82F6', '#93C5FD', '#2563EB', '#3B82F6', '#1D4ED8'];
+// One distinct tint per slice. Index 4 used to repeat #3B82F6 from index 1,
+// which gave Web Exploitation and Binary Exploitation identical legend swatches.
+const chartColors = ['#60A5FA', '#3B82F6', '#93C5FD', '#2563EB', '#1D4ED8', '#1E40AF'];
 const FULL_ROTATION = Math.PI * 2;
 const FRONT_ANGLE = Math.PI / 2;
 const SLICE_OFFSET = 28;
