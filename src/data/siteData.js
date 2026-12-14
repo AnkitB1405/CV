@@ -203,69 +203,148 @@ export const projects = [
   {
     slug: 'linux-log-parser',
     title: 'Linux Log Parser',
-    detailTitle: 'Linux Log Parser — Detection Engine',
-    status: 'in-progress',
-    statusLabel: 'In Progress',
+    detailTitle: 'Linux Log Parser \u2014 Detection Engine',
     featured: true,
     cardDescription:
-      'Lightweight log-analysis and detection engine for Linux that normalizes system logs into a common event schema and runs rule-based detectors over the stream — brute force, service anomalies, credential compromise, distributed behaviour, and short-session anomalies — with tiered severity. Being built toward a small-scale SIEM-like platform with dashboards and Graphify integration.',
+      'Zero-dependency detection engine for a Linux homelab: ten log sources normalised into one event stream that fourteen time-windowed detectors read. Scored against 1.5M labelled events from public attack corpora \u2014 alert precision 1.000 on both AIT datasets, two of three corpora never tuned against \u2014 with a self-contained HTML dashboard and a collector for real machines.',
     description:
-      'An in-progress detection-engineering project that parses Linux logs into normalized events and runs a rule-based engine to surface suspicious SSH activity, building toward a small-scale SIEM with alerting and visual analytics.',
+      'A finished detection engine that parses ten Linux log sources into one normalised event stream, runs fourteen correlated detectors over it, and proves itself against public labelled attack corpora rather than its own fixtures.',
     technologies: ['Python', 'Linux', 'Detection Engineering', 'Log Parsing', 'SIEM'],
     detailSections: [
       {
         heading: 'Overview',
         paragraphs: [
-          'Linux Log Parser is an ongoing cybersecurity project focused on building a lightweight log-analysis and detection engine for Linux hosts, starting from real homelab log sources.',
-          'The goal is to grow it into a small-scale, SIEM-like platform that can normalize events, detect malicious or anomalous behaviour through rules, raise alerts, and eventually support dashboards and AI-assisted incident analysis.'
+          'Linux Log Parser is a detection engine built for a real homelab: ten log sources are normalised into a single event stream, and fourteen independent detectors read that stream to surface brute force, credential compromise, privilege abuse, persistence chains, web and DNS attacks, and container escape.',
+          'It is pure Python standard library \u2014 no dependencies, no framework, no database, no build step. The entire pipeline runs from a clone with `python3 main.py`, and the dashboard opens from disk as a single HTML file.',
+          'The project is complete and measured. What makes it worth reading is not that it detects things, but that every threshold in it has the number behind it written next to it, and several rules exist as a documented refusal \u2014 recall left on the table because buying it would have cost precision.'
         ]
       },
       {
-        heading: 'Parsing & Normalization',
+        heading: 'Two Authors Per Line',
         paragraphs: [
-          'Raw logs are parsed into a common, structured event schema so downstream detection works against consistent fields rather than free-form text. The current focus is a dedicated SSH parser.',
-          'The SSH parser recognizes successful and failed logins, invalid users, authentication and PAM failures, session open/close events, and SSH service start/stop, emitting normalized events with fields like event type, username, source IP, and timestamp.'
+          'The single idea the whole engine rests on: every log line has two authors. The envelope \u2014 timestamp, host, process \u2014 is written by the operating system; the message after it is written by the application. The two halves change independently.',
+          'Separating them means a new machine costs an envelope row and a new application costs a message table, and neither costs a parser. The envelope reader handles four OS formats (RFC 3339, RFC 5424, classic BSD syslog, and journald short-full), auto-detected from the line itself, with priority prefix, facility/severity token and hostname all optional across every format.',
+          'Everything then routes through one `create_event()` schema, so no detector can tell which source produced an event. That is what made the tenth source cost a pattern table instead of a rewrite.'
         ]
       },
       {
-        heading: 'Detection Engine',
+        heading: 'Ten Sources, One Event',
         paragraphs: [
-          'A rule-based engine runs five independent detectors over the normalized event stream: brute force (fast/slow attempts, root targeting, PAM correlation, unknown-root logins), SSH service anomaly (repeated restart/instability), credential compromise (failed-login bursts followed by a success on the same user and IP), behaviour analysis (distributed or patterned activity across sliding time windows), and session anomaly (abnormally short sessions).',
-          'Detections are combined and correlated across time windows so weak single signals can escalate when they cluster, mirroring how a defender would triage suspicious SSH activity.'
+          'Parsers cover SSH, auth.log, Apache/Nginx access logs, Docker events, auditd, DNS queries, syslog, mail (Exim), Suricata IDS output, and OpenVPN \u2014 together answering who got in, who tried, what ran after a break-in, and what left the network.',
+          'The strategy is chosen per source rather than applied uniformly: regex for text written to be read by humans, `json.loads` for text written to be parsed by machines. The Docker and Suricata parsers deliberately do not use regex \u2014 and that choice was measurable. The Suricata parser, written against one host, read 100% of its allowlisted records on three hosts it had never seen, including a signature the tuned host never produced. There is no pattern to overfit.'
         ]
       },
       {
-        heading: 'Severity & Alerting',
+        heading: 'Fourteen Detectors',
         paragraphs: [
-          'Findings are graded across Monitor, Medium, and High severity tiers — for example, a single PAM signal reads as Medium, while multiple PAM signals inside a short window escalate to High.',
-          'This tiering keeps low-signal noise observable without drowning out the events that actually warrant investigation.'
+          'One file each, one concern each, stateless across runs, and none calls another. A shared registry holds the list and is imported by both the pipeline and the test suite, so the two cannot drift.',
+          'Detection is time-windowed, never a raw count \u2014 five failures ever is normal, five in ten seconds is an attack. Each window is the densest run anywhere in the data, found with two pointers. That is not a detail: the window used to be anchored on the file\u2019s last event, and a labelled brute force of 286 failures in 222 seconds went entirely undetected because that file\u2019s last line was 24 hours later.',
+          'Severity bands are ordered highest-first and mutually exclusive in a table per detector. Three separate bugs in this project were non-exclusive tiers.'
+        ],
+        bullets: [
+          'bruteforce \u2014 fast and slow brute force, root targeting by trust tier, PAM correlation',
+          'credential_compromise \u2014 a failure burst then a success on the same user and address',
+          'behavior / session_anomaly \u2014 patterned activity across sliding windows; sessions opening and closing within seconds',
+          'auth_anomaly / privilege_anomaly \u2014 a login by a method these hosts never use; sudo abuse, credential spray, backdoor accounts',
+          'post_exploitation / persistence \u2014 a service account running anything interactive; chains of install mechanisms (key, cron job, unit, account, group)',
+          'web_anomaly / dns_anomaly \u2014 scanning, SQLi/RCE/XSS/traversal payloads, 5xx bursts; exfiltration via stuffed labels, subdomain enumeration',
+          'service_anomaly / vpn_anomaly \u2014 units that will not stay up, read from systemd\u2019s own failure signal; a known account\u2019s first session from a new address',
+          'container_anomaly / container_escape \u2014 `docker exec` into a running container; containers configured with a route onto the host'
         ]
       },
       {
-        heading: 'Roadmap',
+        heading: 'How It Is Measured',
         paragraphs: [
-          'Planned work extends the engine beyond SSH to more log sources, richer normalization, alert generation, and visual analytics through dashboards and Graphify integration, with AI-assisted incident analysis as later-stage work.',
-          'Project engineering is documented alongside the code through a development journal, roadmap, architecture notes, and a threat model.'
+          'The engine is scored against public labelled attack corpora, not against its own test fixtures \u2014 and two of the three corpora were deliberately held back and never tuned on. AIT Log Data Set v1.1: 643,442 events, 110 alerts, alert precision 1.000, step recall 0.678. AIT v2.1 (held back): 657,435 events, 12 alerts, precision 1.000, recall 0.810. Web Server Log Dataset (held back): 223,508 events, 10 alerts, precision 0.800, recall 0.900.',
+          'The signature idea is splitting a miss by its cause. A labelled attack line that no parser consumed is a coverage ceiling \u2014 fix a parser. A line that was parsed but no detector mentioned is a detection gap \u2014 fix a detector. Same missed attack, completely different fix, and one blended "recall" number tells you which neither.',
+          'Precision splits the same way. Alert precision \u2014 the fraction of alerts citing at least one labelled attack line \u2014 is what an analyst actually experiences; event precision is flattered by a single alert citing ten thousand lines. Both are reported and alert precision is the headline. Score floors are pinned in the repository, because suppression logic twice silently moved the headline number and both times it was caught by hand, weeks later.',
+          'Fetching the corpora is itself part of the engineering: the 3.4 GB AIT archive is read over HTTP range requests, so the file index costs 0.2 MB instead of 3,405 MB and single members are inflated from their recorded offsets.'
+        ]
+      },
+      {
+        heading: 'What the Measurement Found',
+        paragraphs: [
+          'Every one of these was invisible to a passing test suite and surfaced within minutes of pointing the code at data it was not written against. They are the real argument for the evaluation harness.'
+        ],
+        bullets: [
+          '99.90% of Apache lines parsed \u2014 and the missing 0.10% was 100% attacks. Of 100,445 real lines the web parser failed on 100, every one an XSS or command-injection payload failing on an escaped quote inside the request field. Attack payloads carry quotes; ordinary browsing does not.',
+          '1,224 confident events from a file with no SSH in it. The SSH parser captured the process name and ignored it, so a real auth.log of cron and Dovecot traffic produced 1,224 events labelled SSH \u2014 worse than a parse failure, because a failure is visible.',
+          '318,116 alerts from one line that never ran. A detector read the open session it needed but never removed it, so every close re-matched every open still in the list \u2014 98.5% of all output, burying 4,809 correct alerts.',
+          'The fix for that flood then deleted 1,752 correct answers. A cap of 50 alerts per type made flooding impossible and also discarded 1,802 distinct, correctly-citing alerts down to 50. Volume is not a defect; duplication is. The cap is gone and collapsing identical findings does the work.',
+          'A security policy that was only true in one house. These machines run password authentication only, so a successful publickey login means a key nobody installed \u2014 written as a fact about Linux rather than a choice about this fleet, it produced a confident high-severity false positive on every corpus it was not written for. Site policy now lives in one file.',
+          'Every failed PAM authentication was typed as a success. auditd wraps the payload in quotes, so the closing quote was never stripped and `res=failed` never equalled failed. Found by building the first consumer of those events \u2014 nothing had ever read them.',
+          'The detector meant to find unstable services found none of them. Its density bands raised 9 alerts on real syslog, 4 of them high, and named none of the 3 units that had actually failed. It now uses systemd\u2019s own failure result and restart counter instead.'
+        ]
+      },
+      {
+        heading: 'Dashboard & Deployment',
+        paragraphs: [
+          'A dashboard generator writes a single self-contained HTML file that opens from disk \u2014 no server, no network, no build step. Every chart is SVG written by the generator itself, for the same reason the engine has no requirements file. It reads whatever evaluation runs are present, omits the rest, and follows the system light/dark preference.',
+          'A collector and installer ship for running the engine against a real machine: the collector surveys all ten sources and reports what it cannot read, and the installer configures the three that log nothing until they are told to (auditd rules, Docker event capture, dnsmasq query logging). The installer is a dry run by default.',
+          'Collection is a deliberate separate step rather than part of the pipeline, for a measured reason. Three machines \u2014 a laptop, an always-on homelab and a Metasploitable VM \u2014 could not between them approach the volume or variety of a public corpus; one AIT host alone carried 12.4 GB of auditd across 59.5 million lines. More importantly, local logs carry no labels, so they can show what the engine read and what fired but never whether it was right.'
+        ]
+      },
+      {
+        heading: 'Testing & Reproducibility',
+        paragraphs: [
+          'Ten checks, plain asserts, no framework, pinning 442 events to 41 alerts. The source list is imported from the pipeline rather than restated \u2014 an earlier version kept its own list and silently stopped covering four of nine parsers, with nothing failing.',
+          'Each check pins a bug that actually shipped, which is the reason to read them rather than just run them: the 100 unparsed Apache attack lines, year-less timestamps landing in 1900, timezone-aware minus naive raising TypeError inside detectors that all subtract timestamps, 5,000 identical alerts collapsing to one row while 5,076 distinct ones are all kept, and local site policy going silent on a foreign log.',
+          'Eight of the ten fixtures are real captures. The SSH fixture is synthetic and was written alongside its parser, so it agrees with it by construction and cannot falsify it \u2014 which is precisely why the corpus evaluation exists.'
+        ]
+      },
+      {
+        heading: 'Where It Goes Next',
+        paragraphs: [
+          'The engine is complete and measured as it stands; what remains are deliberate next steps rather than gaps. Historical retention is the first \u2014 outputs are rebuilt every run, so nothing is compared across time, and that single dependency sits under a live operational dashboard, lateral-movement detection, and any trend analysis.',
+          'Beyond it: streaming rather than batch (the whole corpus is held in memory today, putting the practical ceiling near 5M events per run), a detector that consumes the IDS events the Suricata parser already produces, multi-host correlation so an attacker moving between machines is one finding instead of two, and deriving trust tiers from the host\u2019s own routing table instead of static ranges.'
         ]
       },
       {
         heading: 'Key Skills & Technologies',
         bullets: [
-          'Log parsing and normalization into a common event schema',
-          'Rule-based detection engineering across multiple correlated detectors',
-          'SSH attack modeling: brute force, credential compromise, and anomalies',
-          'Sliding-window behavioural analysis for distributed activity',
-          'Tiered severity scoring and alert-oriented triage',
-          'SIEM-style architecture with planned dashboards and Graphify integration'
+          'Log parsing and normalization across ten heterogeneous sources into one event schema',
+          'Envelope/message separation with four auto-detected OS log formats',
+          'Rule-based detection engineering: fourteen independent, correlated detectors',
+          'Densest-window analysis with two-pointer scanning over sliding time windows',
+          'Mutually exclusive, tiered severity scoring and alert deduplication',
+          'Evaluation against public labelled corpora, splitting coverage gaps from detection gaps',
+          'Alert vs. event precision, step recall, and pinned score floors in CI-style checks',
+          'HTTP range requests to read selected members from a 3.4 GB remote archive',
+          'Zero-dependency Python engineering \u2014 standard library only, SVG charting by hand',
+          'Deployment tooling: log-source survey, auditd/Docker/dnsmasq configuration, dry-run installer'
         ]
       },
       {
         heading: 'Summary',
         paragraphs: [
-          'The project is a hands-on study of detection engineering — turning noisy Linux logs into normalized events and correlated, severity-graded detections that form the core of a growing, homegrown SIEM.'
+          'Linux Log Parser turns noisy Linux logs into normalised events and correlated, severity-graded detections \u2014 a homegrown SIEM core built on standard library Python alone. Its real contribution is the measurement discipline around it: scored against 1.5 million labelled events from corpora it was mostly never tuned against, with every threshold justified by a number and every refusal written down.'
         ]
       }
     ],
+    media: {
+      placeholders: [
+        {
+          title: 'Detection Pipeline Diagram',
+          description: 'Reserved space for the architecture diagram: ten parsers feeding one normalised event stream, fourteen detectors reading it, and the severity-graded alerts that come out.',
+          imageUrl: ''
+        },
+        {
+          title: 'Dashboard \u2014 Light Theme',
+          description: 'Reserved space for the generated dashboard overview: corpus scores, alert breakdown, and per-detector output, rendered as hand-written SVG in a single offline HTML file.',
+          imageUrl: ''
+        },
+        {
+          title: 'Dashboard \u2014 Dark Theme',
+          description: 'Reserved space for the same dashboard following the system dark preference.',
+          imageUrl: ''
+        },
+        {
+          title: 'Corpus Evaluation Output',
+          description: 'Reserved space for a capture of the scoring harness: alert precision, step recall, and the pinned floors that fail the run if a score silently drops.',
+          imageUrl: ''
+        }
+      ]
+    },
     github: 'https://github.com/AnkitB1405/Linux-Log-Parser'
   },
   {

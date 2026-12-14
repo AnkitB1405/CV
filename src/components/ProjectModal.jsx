@@ -145,12 +145,14 @@ const ProjectModal = () => {
 
             {project.media ? (
               <section className="mt-7">
-                <figure className="overflow-hidden rounded-xl2 border border-ember/20 bg-surface2">
-                  <img src={project.media.architecture.src} alt={project.media.architecture.alt} className="h-auto w-full object-cover" />
-                  <figcaption className="border-t border-line px-4 py-3 leading-6 text-muted">
-                    {project.media.architecture.caption}
-                  </figcaption>
-                </figure>
+                {project.media.architecture ? (
+                  <figure className="overflow-hidden rounded-xl2 border border-ember/20 bg-surface2">
+                    <img src={project.media.architecture.src} alt={project.media.architecture.alt} className="h-auto w-full object-cover" />
+                    <figcaption className="border-t border-line px-4 py-3 leading-6 text-muted">
+                      {project.media.architecture.caption}
+                    </figcaption>
+                  </figure>
+                ) : null}
                 <div className="mt-4 grid gap-4 md:grid-cols-2">
                   {project.media.placeholders.map((item) => (
                     <figure key={item.title} className={`overflow-hidden rounded-xl2 border bg-surface2 ${item.imageUrl ? 'border-line' : 'border-dashed border-line p-5'}`}>

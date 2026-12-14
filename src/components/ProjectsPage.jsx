@@ -95,12 +95,14 @@ const ProjectDetail = ({ project }) => (
     {project.media ? (
       <section className="mt-8 rounded-xl2 border border-line bg-surface px-5 py-5 text-muted">
         <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-emberBright">Architecture & Visual References</h3>
-        <figure className="mt-4 overflow-hidden rounded-xl2 border border-ember/20 bg-surface2">
-          <img src={project.media.architecture.src} alt={project.media.architecture.alt} className="h-auto w-full object-cover" />
-          <figcaption className="border-t border-line px-4 py-3 leading-6 text-muted">
-            {project.media.architecture.caption}
-          </figcaption>
-        </figure>
+        {project.media.architecture ? (
+          <figure className="mt-4 overflow-hidden rounded-xl2 border border-ember/20 bg-surface2">
+            <img src={project.media.architecture.src} alt={project.media.architecture.alt} className="h-auto w-full object-cover" />
+            <figcaption className="border-t border-line px-4 py-3 leading-6 text-muted">
+              {project.media.architecture.caption}
+            </figcaption>
+          </figure>
+        ) : null}
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           {project.media.placeholders.map((item) => (
             <figure
