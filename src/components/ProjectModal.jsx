@@ -5,6 +5,26 @@ import { navigateTo } from '../utils/navigation';
 import { pauseLenis, resumeLenis } from '../utils/smoothScroll';
 import { OPEN_PROJECT } from '../utils/ui';
 
+const DetailSection = ({ section }) => (
+  <section className="rounded-xl2 border border-line bg-surface2 px-5 py-5 leading-[1.7] text-muted">
+    <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-emberBright">{section.heading}</h3>
+    {section.paragraphs?.map((paragraph) => (
+      <p key={paragraph} className="mt-3">
+        {paragraph}
+      </p>
+    ))}
+    {section.bullets?.length ? (
+      <ul className="mt-3 space-y-2">
+        {section.bullets.map((item) => (
+          <li key={item} className="rounded-xl2 border border-line bg-surface px-4 py-3 leading-6">
+            {item}
+          </li>
+        ))}
+      </ul>
+    ) : null}
+  </section>
+);
+
 const findProject = (slug) => projects.find((project) => project.slug === slug) ?? null;
 
 // Preview window for the home highlights — opens the full breakdown in place instead
@@ -122,29 +142,13 @@ const ProjectModal = () => {
             </ul>
 
             <div className="mt-7 space-y-4">
-              {project.detailSections.map((section) => (
-                <section key={section.heading} className="rounded-xl2 border border-line bg-surface2 px-5 py-5 leading-[1.7] text-muted">
-                  <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-emberBright">{section.heading}</h3>
-                  {section.paragraphs?.map((paragraph) => (
-                    <p key={paragraph} className="mt-3">
-                      {paragraph}
-                    </p>
-                  ))}
-                  {section.bullets?.length ? (
-                    <ul className="mt-3 space-y-2">
-                      {section.bullets.map((item) => (
-                        <li key={item} className="rounded-xl2 border border-line bg-surface px-4 py-3 leading-6">
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </section>
+              {project.detailSections.slice(0, 1).map((section) => (
+                <DetailSection key={section.heading} section={section} />
               ))}
             </div>
 
             {project.media ? (
-              <section className="mt-7">
+              <section className="mt-4">
                 {project.media.architecture ? (
                   <figure className="overflow-hidden rounded-xl2 border border-ember/20 bg-surface2">
                     <img src={project.media.architecture.src} alt={project.media.architecture.alt} className="h-auto w-full object-cover" />
@@ -166,6 +170,12 @@ const ProjectModal = () => {
                 </div>
               </section>
             ) : null}
+
+            <div className="mt-4 space-y-4">
+              {project.detailSections.slice(1).map((section) => (
+                <DetailSection key={section.heading} section={section} />
+              ))}
+            </div>
           </div>
 
           <div className="flex items-center justify-between gap-3 border-t border-line bg-surface2 px-5 py-3">

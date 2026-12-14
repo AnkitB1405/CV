@@ -13,6 +13,26 @@ const slugFromHash = () => {
   return projects.some((project) => project.slug === slug) ? slug : null;
 };
 
+const DetailSection = ({ section }) => (
+  <section className="rounded-xl2 border border-line bg-surface px-5 py-5 leading-[1.7] text-muted">
+    <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-emberBright">{section.heading}</h3>
+    {section.paragraphs?.map((paragraph) => (
+      <p key={paragraph} className="mt-3">
+        {paragraph}
+      </p>
+    ))}
+    {section.bullets?.length ? (
+      <ul className="mt-3 space-y-2">
+        {section.bullets.map((item) => (
+          <li key={item} className="rounded-xl2 border border-line bg-surface2 px-4 py-3 leading-6">
+            {item}
+          </li>
+        ))}
+      </ul>
+    ) : null}
+  </section>
+);
+
 const Chip = ({ active, onClick, children }) => (
   <button
     type="button"
@@ -71,29 +91,13 @@ const ProjectDetail = ({ project }) => (
     </ul>
 
     <div className="mt-8 space-y-5">
-      {project.detailSections.map((section) => (
-        <section key={section.heading} className="rounded-xl2 border border-line bg-surface px-5 py-5 leading-[1.7] text-muted">
-          <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-emberBright">{section.heading}</h3>
-          {section.paragraphs?.map((paragraph) => (
-            <p key={paragraph} className="mt-3">
-              {paragraph}
-            </p>
-          ))}
-          {section.bullets?.length ? (
-            <ul className="mt-3 space-y-2">
-              {section.bullets.map((item) => (
-                <li key={item} className="rounded-xl2 border border-line bg-surface2 px-4 py-3 leading-6">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </section>
+      {project.detailSections.slice(0, 1).map((section) => (
+        <DetailSection key={section.heading} section={section} />
       ))}
     </div>
 
     {project.media ? (
-      <section className="mt-8 rounded-xl2 border border-line bg-surface px-5 py-5 text-muted">
+      <section className="mt-5 rounded-xl2 border border-line bg-surface px-5 py-5 text-muted">
         <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-emberBright">Architecture & Visual References</h3>
         {project.media.architecture ? (
           <figure className="mt-4 overflow-hidden rounded-xl2 border border-ember/20 bg-surface2">
@@ -119,6 +123,12 @@ const ProjectDetail = ({ project }) => (
         </div>
       </section>
     ) : null}
+
+    <div className="mt-5 space-y-5">
+      {project.detailSections.slice(1).map((section) => (
+        <DetailSection key={section.heading} section={section} />
+      ))}
+    </div>
   </div>
 );
 
