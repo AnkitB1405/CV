@@ -1,3 +1,4 @@
 node_modules/
 dist/
-public/images/portainer_containers.png
+public/images/portainer_containers.png.env.local
+.vercel/

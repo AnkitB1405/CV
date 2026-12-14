@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ankit Bembalgi — Resume</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+  @page { size: A4; margin: 10.5mm 12.5mm 7mm 12.5mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0F1724;
+    --body: #26303F;
+    --soft: #5A6678;
+    --accent: #1D4ED8;
+    --rule: #D4DEF2;
+  }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 8.5pt;
+    line-height: 1.33;
+    color: var(--body);
+    background: #fff;
+  }
+
+  /* ---------- header ---------- */
+  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 10mm; }
+  .name {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 21.5pt;
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .role {
+    margin-top: 2.2mm;
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 7.3pt;
+    font-weight: 500;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .contact { text-align: right; font-size: 8.3pt; line-height: 1.55; color: var(--soft); white-space: nowrap; }
+  .contact a { color: var(--body); text-decoration: none; }
+  .contact .pri { color: var(--accent); font-weight: 600; }
+  .bar { height: 1.5pt; background: var(--accent); margin: 2.8mm 0 0; }
+
+  /* ---------- row grid ---------- */
+  .row { display: grid; grid-template-columns: 28mm 1fr; gap: 4.6mm; padding: 2.2mm 0 0; }
+  .row + .row { border-top: 0.5pt solid var(--rule); margin-top: 2.1mm; }
+  .label {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700;
+    font-size: 8.4pt;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding-top: 0.3mm;
+  }
+  .label span { display: block; font-family: 'Spline Sans Mono', monospace; font-weight: 400; font-size: 6.6pt; letter-spacing: 0.1em; color: var(--soft); margin-top: 0.8mm; text-transform: none; }
+
+  /* ---------- entries ---------- */
+  .entry + .entry { margin-top: 1.8mm; }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 4mm; }
+  .title { font-weight: 700; font-size: 9.2pt; color: var(--ink); }
+  .title .tag {
+    font-family: 'Spline Sans Mono', monospace;
+    font-weight: 400;
+    font-size: 6.6pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 0.5pt solid var(--rule);
+    border-radius: 2pt;
+    padding: 0.3mm 1.1mm;
+    margin-left: 1.6mm;
+    vertical-align: 1.4pt;
+  }
+  .meta { font-family: 'Spline Sans Mono', monospace; font-size: 7.1pt; color: var(--soft); white-space: nowrap; }
+  .sub { font-size: 8.7pt; color: var(--soft); font-weight: 500; }
+  .lede { margin-top: 0.5mm; }
+  ul { list-style: none; margin-top: 1.0mm; }
+  li { position: relative; padding-left: 3.1mm; margin-top: 0.55mm; }
+  li::before { content: ""; position: absolute; left: 0; top: 1.62mm; width: 1.5mm; height: 0.5mm; background: var(--accent); }
+  b { color: var(--ink); font-weight: 600; }
+  a { color: var(--accent); text-decoration: none; }
+
+  /* ---------- skills / compact lists ---------- */
+  .srow { display: grid; grid-template-columns: 21mm 1fr; gap: 3mm; }
+  .srow + .srow { margin-top: 0.5mm; }
+  .k { font-family: 'Spline Sans Mono', monospace; font-size: 6.9pt; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); padding-top: 0.45mm; }
+  .inline { margin-top: 0.4mm; }
+  .ctf { font-family: 'Spline Sans Mono', monospace; font-size: 7.4pt; color: var(--soft); margin-top: 0.9mm; }
+  .ctf b { color: var(--ink); font-family: 'Hanken Grotesk', sans-serif; font-size: 8.6pt; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="name">Ankit Bembalgi</div>
+    <div class="role">Aspiring Cybersecurity Analyst</div>
+  </div>
+  <div class="contact">
+    <div class="pri">+91 8150808293</div>
+    <div><a href="mailto:ankitbembalgi@gmail.com">ankitbembalgi@gmail.com</a></div>
+    <div><a href="https://ankitbembalgi.vercel.app">ankitbembalgi.vercel.app</a></div>
+    <div><a href="https://github.com/AnkitB1405">github.com/AnkitB1405</a> · <a href="https://www.linkedin.com/in/ankit-bembalgi-b65b55297/">in/ankit-bembalgi</a></div>
+  </div>
+</header>
+<div class="bar"></div>
+
+<div class="row">
+  <div class="label">About</div>
+  <div>
+    Computer Science (AI &amp; ML) undergraduate at PES University who builds and measures defensive tooling &mdash;
+    log parsing, detection engineering and security telemetry &mdash; on self-hosted Linux infrastructure I run and
+    break myself. Member of <b>LAYER8</b>, the university's official cybersecurity club.
+  </div>
+</div>
+
+<div class="row">
+  <div class="label">Experience</div>
+  <div>
+    <div class="entry">
+      <div class="head">
+        <div class="title">Machine Learning Intern <span class="tag">Internship</span></div>
+        <div class="meta">Jun&nbsp;&ndash;&nbsp;Jul 2026</div>
+      </div>
+      <div class="sub">Bluebenz Digitizations Pvt. Ltd. &middot; supervised by Saurabh Paunikar</div>
+      <div class="lede">Shipped an end-to-end crop disease screening prototype: a field photograph goes in, the crop is identified, the matching disease model runs, and a non-technical user gets an annotated readout back.</div>
+      <ul>
+        <li>Trained and chained <b>three custom YOLOv5 models</b> &mdash; a crop detector feeding dedicated Corn and Grape disease models &mdash; so one upload resolves crop type before any diagnosis is attempted.</li>
+        <li>Wrote the routing and confidence logic with thresholds and safe fallbacks, so low-certainty frames are never reported as a confident diagnosis; delivered behind a Streamlit interface with unit-tested decision logic.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="label">Projects<span>selected</span></div>
+  <div>
+
+    <div class="entry">
+      <div class="head">
+        <div class="title">Linux Log Parser &mdash; Detection Engine <span class="tag">Complete</span></div>
+        <div class="meta">Python &middot; stdlib only</div>
+      </div>
+      <div class="lede">Ten Linux log sources normalised into one event stream that fourteen detectors read, with a zero-dependency HTML dashboard and a collector for real hosts. Pure Python standard library.</div>
+      <ul>
+        <li>Built <b>ten parsers</b> (SSH, auth, Apache/Nginx, auditd, Docker, DNS, syslog, mail, Suricata, OpenVPN) behind a single event schema, so no detector can tell which source produced an event &mdash; separating the OS-written envelope from the application-written message across four auto-detected log formats.</li>
+        <li>Wrote <b>fourteen time-windowed detectors</b> for brute force, credential compromise, privilege abuse, persistence chains, web and DNS attacks and container escape, each scoring the densest run anywhere in the data via two-pointer scanning, with mutually exclusive severity tiers.</li>
+        <li>Scored the engine against <b>public labelled attack corpora</b> rather than its own fixtures &mdash; <b>alert precision 1.000</b> across 1.3M events on both AIT datasets, two of three corpora deliberately held back and never tuned on &mdash; with pinned score floors so suppression logic cannot silently drop a number.</li>
+        <li>Split a miss by its cause &mdash; coverage gap (fix a parser) versus detection gap (fix a detector) &mdash; which surfaced bugs no passing test suite saw: 100 unparsed Apache lines that were <b>100% attack payloads</b>, and 1,224 confident SSH events from a file with no SSH in it.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="head">
+        <div class="title">Active Cyber Deception <span class="tag">In Progress</span></div>
+        <div class="meta">Honeypots &middot; Wazuh</div>
+      </div>
+      <div class="lede">Deception environment built to attract hostile interaction and turn it into analysable telemetry.</div>
+      <ul>
+        <li>Deployed honeypot services on a controlled, isolated exposure surface to collect high-signal activity from real scanning, credential attacks and exploitation attempts.</li>
+        <li>Forwarded security events into a <b>Wazuh</b> visibility stack for log analysis and alert-oriented monitoring, with tuning focused on noise reduction so the resulting telemetry stays usable.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="head">
+        <div class="title">Homelab Infrastructure <span class="tag">Ongoing</span></div>
+        <div class="meta">Linux &middot; Docker &middot; Tailscale</div>
+      </div>
+      <ul>
+        <li>Operate a resource-constrained Linux host running multi-service <b>Docker Compose</b> stacks (Immich with PostgreSQL and Redis, Heimdall, Portainer) with persistent volumes and Samba-backed NAS storage.</li>
+        <li>Administer it over a <b>Tailscale</b> mesh VPN rather than exposing management interfaces, alongside an isolated Metasploitable VM for contained offensive-security practice.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="head">
+        <div class="title">Telemetry Collection System</div>
+        <div class="meta">Python &middot; UDP/TLS</div>
+      </div>
+      <ul>
+        <li>Distributed client&ndash;server pipeline collecting endpoint telemetry over UDP with TLS-secured transport and packet-loss monitoring to evaluate delivery reliability under real network conditions.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="row">
+  <div class="label">CTF &amp; Security<span>practice</span></div>
+  <div>
+    <div class="ctf"><b>84 challenges solved</b> &nbsp;&middot;&nbsp; Forensics 32 &nbsp;&middot;&nbsp; Web Exploitation 26 &nbsp;&middot;&nbsp; Reverse Engineering 12 &nbsp;&middot;&nbsp; Cryptography 11 &nbsp;&middot;&nbsp; Binary Exploitation 3</div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="label">Education</div>
+  <div>
+    <div class="head">
+      <div class="title">B.Tech, Computer Science &amp; Engineering (AI &amp; ML)</div>
+      <div class="meta">2024 &ndash; 2028</div>
+    </div>
+    <div class="sub">PES University, EC Campus</div>
+    <div class="lede">Coursework: Data Structures &amp; Algorithms, Computer Networks, Operating Systems, Web Technologies.</div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="label">Skills</div>
+  <div>
+    <div class="srow"><span class="k">Languages</span>Python, C, Bash/Shell, JavaScript</div>
+    <div class="srow"><span class="k">Security</span>Detection engineering, log analysis &amp; normalisation, honeypots, SIEM (Wazuh), CTF</div>
+    <div class="srow"><span class="k">Systems</span>Linux administration, networking, socket programming, systemd, auditd</div>
+    <div class="srow"><span class="k">Infra</span>Docker &amp; Compose, Portainer, Tailscale, self-hosting, Samba NAS</div>
+    <div class="srow"><span class="k">ML / Tools</span>PyTorch, YOLOv5, Streamlit, Git, tmux</div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="label">Certifications<span>&amp; languages</span></div>
+  <div>
+    <div><b>NPTEL</b> Computer Networks &amp; Internet Protocol &nbsp;&middot;&nbsp; <b>HackerRank</b> Python (Basic) &nbsp;&middot;&nbsp; English, Hindi, Kannada, Marathi.</div>
+  </div>
+</div>
+
+</body>
+</html>

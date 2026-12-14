@@ -1,10 +1,10 @@
 // Centralized content model for easy portfolio updates without touching UI components.
 export const profile = {
   name: 'Ankit Bembalgi',
-  role: 'Cybersecurity & AI Enthusiast',
+  role: 'Aspiring Cybersecurity Analyst',
   location: 'India',
   tagline:
-    'Cybersecurity and AI enthusiast exploring systems through CTF challenges, homelab experimentation, and practical hands-on learning. I enjoy building, breaking, and understanding systems at a deeper level.',
+    'Aspiring cybersecurity analyst exploring systems through CTF challenges, homelab experimentation, and practical hands-on learning. I enjoy building, breaking, and understanding systems at a deeper level.',
   aboutParagraphs: [
     'I am a Computer Science student at PES University with a strong interest in cybersecurity, systems engineering, and artificial intelligence.',
     'Much of my learning comes from experimentation. I maintain an active homelab environment where I deploy self-hosted services, experiment with containers and automation tools, and test new technologies in a controlled environment.',
@@ -520,7 +520,7 @@ export const awards = [
 
 export const seo = {
   home: {
-    title: 'Ankit Bembalgi | Cybersecurity & AI Enthusiast',
+    title: 'Ankit Bembalgi | Aspiring Cybersecurity Analyst',
     description:
       'Portfolio website of Ankit Bembalgi showcasing projects, homelab experiments, cybersecurity interests, and technical work.'
   },
