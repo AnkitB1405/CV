@@ -151,9 +151,12 @@ const ProjectModal = () => {
               <section className="mt-4">
                 {project.media.architecture ? (
                   <figure className="overflow-hidden rounded-xl2 border border-ember/20 bg-surface2">
-                    <img src={project.media.architecture.src} alt={project.media.architecture.alt} className="h-auto w-full object-cover" />
+                    <a href={project.media.architecture.src} target="_blank" rel="noreferrer" className="group block" title="Open full size">
+              <img src={project.media.architecture.src} alt={project.media.architecture.alt} className="h-auto w-full object-cover transition group-hover:opacity-90" />
+            </a>
                     <figcaption className="border-t border-line px-4 py-3 leading-6 text-muted">
-                      {project.media.architecture.caption}
+                      {project.media.architecture.caption}{' '}
+              <a href={project.media.architecture.src} target="_blank" rel="noreferrer" className="whitespace-nowrap font-mono text-xs text-emberBright underline-offset-4 hover:underline">open full size</a>
                     </figcaption>
                   </figure>
                 ) : null}

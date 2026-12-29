@@ -104,6 +104,11 @@ export const projects = [
       }
     ],
     media: {
+      architecture: {
+        src: '/images/logparser-dashboard.webp',
+        alt: 'Log Parser dashboard: alert precision and step recall gauges for three corpora, a labelled/parsed/cited breakdown per corpus, counts from the reproducible fixture run, events by source, alerts raised by type, and per-detector alert precision.',
+        caption: 'The generated dashboard — one offline HTML file, every chart hand-written SVG. Corpus scores sit at the top (alert precision 1.000 on both AIT sets, 0.800 on the held-back web corpus), then the coverage-versus-detection split, the pinned fixture run at 442 events and 41 alerts, and per-detector precision for each corpus.'
+      },
       placeholders: [
         {
           title: 'Detection Pipeline Diagram',
@@ -112,17 +117,7 @@ export const projects = [
         },
         {
           title: 'Dashboard — Light Theme',
-          description: 'Reserved space for the generated dashboard: corpus scores and per-detector output, hand-written SVG in a single offline HTML file.',
-          imageUrl: ''
-        },
-        {
-          title: 'Dashboard — Dark Theme',
-          description: 'Reserved space for the same dashboard following the system dark preference.',
-          imageUrl: ''
-        },
-        {
-          title: 'Corpus Evaluation Output',
-          description: 'Reserved space for the scoring harness: alert precision, step recall, and the pinned floors that fail the run if a score drops.',
+          description: 'Reserved space for the same dashboard following the system light preference.',
           imageUrl: ''
         }
       ]
